@@ -1,0 +1,45 @@
+{
+  "Main class": {
+    "prefix": "main",
+    "body": [
+      "class main",
+      "    fun start()",
+      "        $0"
+    ],
+    "description": "class main + fun start()"
+  },
+  "Function": {
+    "prefix": "fun",
+    "body": [
+      "fun ${1:name}(${2:args})",
+      "    $0"
+    ],
+    "description": "Function declaration"
+  },
+  "If / else": {
+    "prefix": "if",
+    "body": [
+      "if ${1:cond}",
+      "    $0",
+      "else",
+      "    "
+    ],
+    "description": "if/else block"
+  },
+  "While": {
+    "prefix": "while",
+    "body": [
+      "while ${1:cond}",
+      "    $0"
+    ],
+    "description": "while loop"
+  },
+  "Import": {
+    "prefix": "import",
+    "body": [
+      "import \"${1:module}\";"
+    ],
+    "description": "Import module"
+  }
+}
+

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Snask",
+  "scopeName": "source.snask",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#builtins" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.snask",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.snask",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.snask",
+              "match": "\\\\(\\\\|\"|n|r|t|b|f|u[0-9a-fA-F]{4})"
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.snask",
+          "match": "\\b\\d+(?:\\.\\d+)?\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.snask",
+          "match": "\\b(if|elif|else|while|for|in|return|import)\\b"
+        },
+        {
+          "name": "storage.type.snask",
+          "match": "\\b(let|mut|const|fun|class|self)\\b"
+        },
+        {
+          "name": "keyword.operator.logical.snask",
+          "match": "\\b(and|or|not)\\b"
+        },
+        {
+          "name": "constant.language.snask",
+          "match": "\\b(true|false|nil)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "support.type.snask",
+          "match": "\\b(num|str|bool|obj|list|dict)\\b"
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.snask",
+          "match": "\\b(print|input|len|upper|lower|trim|split|join|replace|contains|starts_with|ends_with|sleep|time|exit|is_nil|is_str|is_obj)\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.snask",
+          "match": "(\\+\\=|\\-\\=|\\*\\=|\\/\\=|\\=\\=|\\!\\=|\\<\\=|\\>\\=|\\=|\\+|\\-|\\*|\\/|\\<|\\>)"
+        },
+        {
+          "name": "punctuation.separator.snask",
+          "match": "(\\.|::|,|;|:)"
+        }
+      ]
+    }
+  }
+}
+

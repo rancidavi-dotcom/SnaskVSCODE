@@ -1,0 +1,12 @@
+{
+  "iconDefinitions": {
+    "_snask_file": {
+      "iconPath": "../media/snask-file.svg"
+    }
+  },
+  "file": "_snask_file",
+  "fileExtensions": {
+    "snask": "_snask_file"
+  }
+}
+

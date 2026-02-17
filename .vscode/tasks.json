@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Snask: Build current file",
+      "type": "shell",
+      "command": "${config:snask.path}",
+      "args": ["build", "${relativeFile}"],
+      "problemMatcher": ["$snask"],
+      "group": "build"
+    },
+    {
+      "label": "Snask: Run current file",
+      "type": "shell",
+      "command": "${config:snask.path}",
+      "args": ["run", "${relativeFile}"],
+      "problemMatcher": ["$snask"],
+      "group": "test"
+    }
+  ]
+}
+

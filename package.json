@@ -1,0 +1,148 @@
+{
+  "name": "snask",
+  "displayName": "Snask",
+  "description": "Snask language support: syntax highlighting, snippets, build/run commands, tasks, and diagnostics.",
+  "version": "0.1.0",
+  "publisher": "rancidavi-dotcom",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rancidavi-dotcom/TheSnask"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "icon": "media/snask-extension.png",
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:snask",
+    "onCommand:snask.build",
+    "onCommand:snask.run",
+    "onCommand:snask.setup"
+  ],
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "tsc -p .",
+    "watch": "tsc -w -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.7.1",
+    "sharp": "^0.34.5",
+    "typescript": "^5.4.5"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "snask",
+        "aliases": [
+          "Snask",
+          "snask"
+        ],
+        "extensions": [
+          ".snask"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "media/snask-file.svg",
+          "dark": "media/snask-file.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "snask",
+        "scopeName": "source.snask",
+        "path": "./syntaxes/snask.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "snask",
+        "path": "./snippets/snask.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "snask.build",
+        "title": "Snask: Build current file"
+      },
+      {
+        "command": "snask.run",
+        "title": "Snask: Run current file"
+      },
+      {
+        "command": "snask.setup",
+        "title": "Snask: Setup (rebuild runtime)"
+      }
+    ],
+    "configuration": {
+      "title": "Snask",
+      "properties": {
+        "snask.path": {
+          "type": "string",
+          "default": "snask",
+          "description": "Path to the snask compiler executable."
+        },
+        "snask.autoBuildOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-run `snask build` when saving a .snask file."
+        }
+      }
+    },
+    "taskDefinitions": [
+      {
+        "type": "snask",
+        "required": [
+          "command",
+          "file"
+        ],
+        "properties": {
+          "command": {
+            "type": "string",
+            "enum": [
+              "build",
+              "run",
+              "setup"
+            ]
+          },
+          "file": {
+            "type": "string"
+          }
+        }
+      }
+    ],
+    "problemMatchers": [
+      {
+        "name": "snask",
+        "owner": "snask",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}"
+        ],
+        "pattern": [
+          {
+            "regexp": "Erro durante a compila\\u00e7\\u00e3o: .*linha (\\d+), coluna (\\d+)",
+            "line": 1,
+            "column": 2,
+            "message": 0,
+            "severity": "error"
+          }
+        ]
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "snask-icons",
+        "label": "Snask (Snake S)",
+        "path": "./themes/snask-icon-theme.json"
+      }
+    ]
+  }
+}
